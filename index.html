@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number to NID Service</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    font-family: 'Hind Siliguri', sans-serif;
+    background: linear-gradient(135deg, #3a8dde, #6cb8f0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #fff;
+}
+.card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px 25px;
+    width: 95%;
+    max-width: 400px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s forwards;
+    text-align: center;
+    position: relative;
+}
+@keyframes fadeInUp {
+    to {opacity: 1; transform: translateY(0);}
+}
+.logo {
+    width: 80px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+}
+h2 {
+    font-weight: 600;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+p.instruction {
+    font-size: 14px;
+    margin-bottom: 15px;
+    color: #f0f0f0;
+}
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 500;
+    text-align: left;
+}
+input, select, button {
+    width: 100%;
+    padding: 12px 10px;
+    margin-top: 8px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+input, select {
+    outline: none;
+    border: 2px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+input:focus, select:focus {
+    border-color: #fff;
+    box-shadow: 0 0 10px rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.15);
+}
+button {
+    background: #25d366;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+button:hover {
+    background: #128c7e;
+    transform: scale(1.05);
+}
+button span {
+    margin-left: 10px;
+    display: inline-block;
+    transition: transform 0.3s;
+}
+button:hover span {
+    transform: translateX(5px);
+}
+footer {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #e0e0e0;
+    text-align: center;
+}
+.toast {
+    visibility: hidden;
+    min-width: 200px;
+    background-color: rgba(0,0,0,0.7);
+    color: #fff;
+    text-align: center;
+    border-radius: 8px;
+    padding: 12px;
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+}
+.toast.show {
+    visibility: visible;
+    animation: fadein 0.5s, fadeout 0.5s 2.5s;
+}
+@keyframes fadein {
+    from {top:0; opacity:0;}
+    to {top:20px; opacity:1;}
+}
+@keyframes fadeout {
+    from {top:20px; opacity:1;}
+    to {top:0; opacity:0;}
+}
+@media(max-width: 480px) {
+    .card {padding: 25px 15px;}
+    h2 {font-size: 20px;}
+}
+</style>
+</head>
+<body onload="showPopup()">
+
+<div class="card">
+<img src="https://outspoken.newagebd.com/files/img/202410/e0258b30eef78e0c2414d71bc9f15754.jpg" alt="NID Service Logo" class="logo">
+<h2>Number to NID Service</h2>
+<p class="instruction">প্রথমে <b>01317578802</b> নাম্বারে bKash Personal এ <b>300 টাকা</b> পাঠান।</p>
+
+<label for="txn">Transaction ID লিখুন</label>
+<input type="text" id="txn" placeholder="Txn ID দিন" required>
+
+<label for="number">যার নাম্বারের তথ্য চান</label>
+<input type="text" id="number" placeholder="01XXXXXXXXX" required>
+
+<label for="info">কি ধরনের তথ্য চান</label>
+<select id="info" required>
+<option value="">-- একটি অপশন সিলেক্ট করুন --</option>
+<option value="Number to NID Info">Number to NID Info</option>
+<option value="Call List">Call List</option>
+<option value="TIN Certificate">TIN Certificate</option>
+<option value="Others">Others</option>
+</select>
+
+<button onclick="sendWhatsApp()">Submit <span>➡️</span></button>
+</div>
+
+<div class="toast" id="toast">Redirecting to WhatsApp...</div>
+
+<footer>দয়া করে অনৈতিক কাজে ব্যাবহার করবেন না।</footer>
+
+<script>
+function showPopup(){
+    alert("নিজের স্বার্থে কারো ব্যক্তিগত তথ্য বের করা থেকে বিরত থাকুন। এই সাইটের মাধ্যমে শুধু অপরাধীদের তথ্য বের করুন");
+}
+
+function showToast() {
+    var x = document.getElementById("toast");
+    x.className = "toast show";
+    setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+}
+
+function sendWhatsApp() {
+    let txn = document.getElementById('txn').value;
+    let number = document.getElementById('number').value;
+    let info = document.getElementById('info').value;
+
+    if(!txn || !number || !info){
+        alert("সব তথ্য পূরণ করুন");
+        return;
+    }
+
+    showToast();
+
+    let msg = `পেমেন্ট তথ্য:%0A Txn ID: ${txn}%0A%0Aতথ্য অনুরোধ:%0A Target Number: ${number}%0A প্রয়োজনীয় তথ্য: ${info}`;
+    let url = "https://wa.me/8801317578802?text=" + msg;
+
+    setTimeout(function(){
+        window.open(url, "_blank");
+    }, 800);
+}
+</script>
+
+</body>
+</html>
